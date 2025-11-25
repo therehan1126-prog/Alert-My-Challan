@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alert My Challan – Demo Website</title>
+
+<style>
+:root{
+  --primary:#0b63b8;
+  --accent:#ff8a00;
+  --bg:#eef5ff;
+  --card:#fff;
+  --muted:#666;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Arial;background:var(--bg);color:#0f1d28}
+.container{max-width:950px;margin:auto;padding:20px}
+
+/* HEADER */
+.header{
+  background:linear-gradient(90deg,#0b63b8,#2a9df4);
+  color:white;padding:18px 0;
+}
+.header-inner{
+  display:flex;align-items:center;gap:15px;
+  max-width:950px;margin:auto;padding:0 20px;
+}
+.logo{width:60px;height:60px}
+
+/* CARDS */
+.card{
+  background:var(--card);padding:20px;
+  margin:18px 0;border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.07);
+}
+.card h3{margin:0 0 10px}
+
+/* INPUT */
+input{
+  width:100%;padding:12px;border-radius:8px;
+  border:1px solid #cfd7e6;margin-top:6px;
+}
+.btn{
+  padding:10px 14px;border:0;border-radius:8px;
+  background:var(--primary);color:white;cursor:pointer;
+}
+.btn.secondary{
+  background:white;color:var(--primary);
+  border:1px solid var(--primary);
+}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:10px;border:1px solid #eee;text-align:left}
+
+/* FOOTER */
+footer{text-align:center;padding:25px 0;color:var(--muted);font-size:14px}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.45);
+  display:none;align-items:center;justify-content:center;
+}
+.modal{
+  background:white;padding:20px;max-width:700px;
+  border-radius:10px;max-height:80vh;overflow:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.close-btn{
+  float:right;border:0;background:#eee;padding:5px 8px;
+  border-radius:6px;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+
+    <!-- INLINE SVG LOGO (ALWAYS WORKING) -->
+    <svg class="logo" viewBox="0 0 300 300">
+      <rect x="10" y="10" width="280" height="280" rx="60" fill="#0A4B9E"/>
+      <circle cx="150" cy="130" r="70" fill="white"/>
+      <rect x="90" y="200" width="120" height="25" rx="12" fill="white"/>
+    </svg>
+
+    <div>
+      <h2 style="margin:0;">Alert My Challan</h2>
+      <p style="margin:0;font-size:13px;opacity:.9">Smart Traffic Monitoring (Demo)</p>
+    </div>
+
+  </div>
+</header>
+
+<div class="container">
+
+<!-- LIVE CLOCK -->
+<div class="card">
+  <h3>System Live Time</h3>
+  <p id="clock" style="font-size:18px;font-weight:600"></p>
+</div>
+
+<!-- SUBSCRIPTION -->
+<div class="card">
+  <h3>Vehicle Alert Subscription</h3>
+  <label>Vehicle Number</label>
+  <input id="veh" placeholder="e.g. DL1AB1234">
+  <div style="margin-top:12px">
+    <button class="btn" onclick="subscribe()">Subscribe (Demo)</button>
+    <button class="btn secondary" onclick="preview()">Preview Alert</button>
+  </div>
+</div>
+
+<!-- LOOKUP -->
+<div class="card">
+  <h3>Last Challan Lookup (Demo)</h3>
+  <button class="btn" onclick="lookup()">Check Last Challan</button>
+  <p id="lookupResult" style="margin-top:12px;color:#444"></p>
+</div>
+
+<!-- PENALTY CALCULATOR -->
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>Penalty Calculator</h3>
+    <button class="btn secondary" onclick="openModal()">How it works?</button>
+  </div>
+
+  <label>Base Fine (₹)</label>
+  <input id="fine" placeholder="e.g. 500">
+
+  <div style="margin-top:12px">
+    <button class="btn" onclick="calc()">Calculate</button>
+    <button class="btn secondary" onclick="clearCalc()">Clear</button>
+  </div>
+
+  <p id="result" style="margin-top:12px;font-weight:600"></p>
+</div>
+
+<!-- HISTORY -->
+<div class="card">
+  <h3>Challan History (Demo)</h3>
+  <table>
+    <tr><th>Date</th><th>Offense</th><th>Amount</th></tr>
+    <tr><td>12 Aug 2024</td><td>No Helmet</td><td>₹1000</td></tr>
+    <tr><td>03 Aug 2024</td><td>Wrong Lane</td><td>₹500</td></tr>
+    <tr><td>18 Jul 2024</td><td>Red Light Jump</td><td>₹1000</td></tr>
+  </table>
+</div>
+
+<!-- DEMO + FUTURE FEATURES -->
+<div class="card" style="background:#fff7e3">
+  <h3>This is a Demo Website</h3>
+  <p>
+    This website is only a demonstration of how the “Alert My Challan” system will work.
+    It currently shows sample features, sample alert messages, demo challan lookups, and a basic fine calculator.
+  </p>
+
+  <h4>Future Features (Detailed)</h4>
+
+  <ul>
+    <li><strong>Real-time challan API:</strong> Connect with government challan databases to get actual live challans.</li>
+    <li><strong>Instant notifications:</strong> Auto WhatsApp, SMS, and Email alerts for new challans.</li>
+    <li><strong>User account dashboard:</strong> Login system, personal vehicle list, digital challan storage.</li>
+    <li><strong>Online challan payment:</strong> Integrated payment gateway to pay directly.</li>
+    <li><strong>AI violation detection:</strong> Detect wrong lane, speeding, helmet violations from camera data.</li>
+    <li><strong>Admin dashboard:</strong> Heatmaps, hotspots, live camera activity.</li>
+    <li><strong>Fleet support:</strong> Alerts for taxi, cab, delivery fleets to manage vehicle challans.</li>
+  </ul>
+</div>
+
+<footer>© Alert My Challan — Demo Version</footer>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal-bg">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <h3>How the Penalty Calculator Works</h3>
+
+    <p>
+      The calculator uses a demo formula to estimate the final payable challan amount.
+      In future versions, real state laws and fine rules will be used.
+    </p>
+
+    <h4>Demo Calculation Steps</h4>
+    <ol>
+      <li>Base fine entered by the user.</li>
+      <li>Processing fee added (₹50 in demo).</li>
+      <li>GST applied at 18% on total.</li>
+      <li>Late fee (if added in future) calculated per month.</li>
+      <li>Final total displayed.</li>
+    </ol>
+
+    <h4>Future Calculator Features</h4>
+    <ul>
+      <li>State-wise exact fine rules</li>
+      <li>Monthly late fee calculation</li>
+      <li>Online payment fee inclusion</li>
+      <li>PDF challan export</li>
+    </ul>
+
+  </div>
+</div>
+
+<script>
+/* LIVE CLOCK */
+setInterval(() => {
+  document.getElementById("clock").innerText = new Date().toLocaleString();
+}, 1000);
+
+/* SUBSCRIBE */
+function subscribe(){
+  let v = document.getElementById("veh").value.trim().toUpperCase();
+  if(!v){alert("Enter a vehicle number.");return;}
+  alert("Subscribed (demo): "+v);
+}
+
+/* PREVIEW ALERT */
+function preview(){
+  alert("🚨 NEW CHALLAN ALERT\nVehicle: DL1AB1234\nAmount: ₹500\nLocation: Sector 12 Camera\nTime: "+new Date().toLocaleString());
+}
+
+/* LOOKUP */
+function lookup(){
+  document.getElementById("lookupResult").innerText =
+    "Last challan (demo): Overspeeding — ₹500 — 25 July 2024";
+}
+
+/* CALCULATOR */
+function calc(){
+  let base = parseInt(document.getElementById("fine").value);
+  if(!base){alert("Enter base amount.");return;}
+
+  let processing = 50;
+  let gst = Math.round((base + processing) * 0.18);
+  let total = base + processing + gst;
+
+  document.getElementById("result").innerText =
+    `Base Fine: ₹${base}
+Processing Fee: ₹${processing}
+GST (18%): ₹${gst}
+
+Total Payable (Demo): ₹${total}`;
+}
+function clearCalc(){
+  document.getElementById("fine").value="";
+  document.getElementById("result").innerText="";
+}
+
+/* MODAL */
+function openModal(){document.getElementById("modal").style.display="flex";}
+function closeModal(){document.getElementById("modal").style.display="none";}
+</script>
+
+</body>
+</html>
